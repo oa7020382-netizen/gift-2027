@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>2027 — ذكرى خاصة</title>
+  <style>
+    :root {
+      --bg-dark: #14070a;
+      --bg-red: #5d0e1d;
+      --accent: #f43f5e;
+      --gold: #f5d08a;
+      --paper: #fffaf3;
+      --ink: #2a1418;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: system-ui, -apple-system, "Segoe UI", Tahoma, Arial, sans-serif;
+      background: radial-gradient(circle at top, #7f1326, var(--bg-dark) 75%);
+      color: #fff;
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+    .snow {
+      position: fixed; inset: 0; pointer-events: none; z-index: 1;
+      background-image:
+        radial-gradient(2px 2px at 20px 30px, #fff, transparent),
+        radial-gradient(2.5px 2.5px at 90px 110px, rgba(255,255,255,.8), transparent),
+        radial-gradient(1.5px 1.5px at 160px 60px, rgba(255,255,255,.6), transparent);
+      background-size: 200px 200px;
+      animation: snowMove 14s linear infinite;
+    }
+    @keyframes snowMove {
+      from { background-position: 0 0, 0 0, 0 0; }
+      to   { background-position: 0 400px, 40px 600px, -30px 500px; }
+    }
+    .music-btn {
+      position: fixed; top: 14px; left: 14px; z-index: 50;
+      background: rgba(0,0,0,.55); color: #fff; border: 1px solid rgba(255,255,255,.25);
+      border-radius: 999px; padding: 8px 14px; font-size: 13px; cursor: pointer;
+      backdrop-filter: blur(6px);
+    }
+    section {
+      position: relative; z-index: 2;
+      max-width: 720px; margin: 0 auto; padding: 36px 18px;
+      display: none; flex-direction: column; align-items: center; gap: 22px;
+      min-height: 100vh; justify-content: center;
+    }
+    section.active { display: flex; }
+
+    /* شاشة الباسورد */
+    .year-badge {
+      font-size: clamp(56px, 16vw, 108px);
+      font-weight: 900; letter-spacing: 4px; color: var(--gold);
+      text-shadow: 0 6px 28px rgba(0,0,0,.5);
+    }
+    .heart-frame {
+      width: 150px; height: 150px; border-radius: 28px; overflow: hidden;
+      border: 3px solid var(--gold); box-shadow: 0 12px 35px rgba(0,0,0,.45);
+      background: #2b0a12;
+    }
+    .heart-frame img { width: 100%; height: 100%; object-fit: cover; }
+    .lock-box {
+      width: 100%; max-width: 340px; display: flex; flex-direction: column; gap: 10px;
+      background: rgba(0,0,0,.35); padding: 18px; border-radius: 20px;
+      border: 1px solid rgba(255,255,255,.15);
+    }
+    input {
+      width: 100%; padding: 12px 14px; border-radius: 12px; border: none;
+      font-size: 16px; text-align: center; outline: none;
+    }
+    .btn {
+      background: linear-gradient(135deg, #e11d48, #9f1239);
+      color: #fff; border: none; border-radius: 14px; padding: 12px 22px;
+      font-size: 16px; font-weight: 700; cursor: pointer;
+      box-shadow: 0 8px 20px rgba(225,29,72,.35);
+    }
+    .btn.secondary { background: rgba(255,255,255,.16); box-shadow: none; }
+    .err { color: #fda4af; font-size: 13px; text-align: center; min-height: 18px; }
+
+    /* الرسالة */
+    .paper {
+      background: var(--paper); color: var(--ink);
+      width: 100%; border-radius: 22px; padding: 26px 22px;
+      box-shadow: 0 18px 45px rgba(0,0,0,.45);
+      line-height: 1.9; font-size: 16px;
+    }
+    .paper h2 { color: #881337; margin-bottom: 10px; font-size: 22px; }
+
+    /* الشجرة */
+    .tree {
+      width: 240px; display: flex; flex-direction: column; align-items: center; gap: 6px;
+    }
+    .branch {
+      height: 54px; background: linear-gradient(180deg, #15803d, #064e3b);
+      border-radius: 16px; display: flex; align-items: center; justify-content: center;
+      gap: 10px; padding: 0 12px; box-shadow: 0 8px 18px rgba(0,0,0,.35);
+    }
+    .b1 { width: 95px; } .b2 { width: 155px; } .b3 { width: 215px; }
+    .orn {
+      width: 34px; height: 34px; border-radius: 50%; overflow: hidden;
+      border: 2px solid var(--gold); cursor: pointer; background: #fff;
+    }
+    .orn img { width: 100%; height: 100%; object-fit: cover; }
+    .gift-box {
+      background: #be123c; border: 2px solid var(--gold); color: #fff;
+      padding: 12px 24px; border-radius: 16px; font-weight: 700; cursor: pointer;
+    }
+
+    /* الألبوم */
+    .polaroids {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+      gap: 16px; width: 100%;
+    }
+    .polaroid {
+      background: #fff; color: #222; padding: 10px 10px 16px; border-radius: 10px;
+      box-shadow: 0 10px 24px rgba(0,0,0,.35); text-align: center;
+    }
+    .polaroid img { width: 100%; height: 170px; object-fit: cover; border-radius: 6px; }
+    .polaroid p { margin-top: 8px; font-size: 14px; font-weight: 600; }
+
+    /* العدّاد والتواريخ */
+    .counter {
+      display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; width: 100%;
+    }
+    .unit {
+      background: rgba(0,0,0,.4); border: 1px solid rgba(255,255,255,.18);
+      border-radius: 16px; padding: 14px 6px; text-align: center;
+    }
+    .unit strong { display: block; font-size: 26px; color: var(--gold); }
+    .cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 14px; width: 100%; }
+    .card {
+      background: rgba(255,250,243,.96); color: var(--ink); border-radius: 18px;
+      padding: 16px; display: flex; flex-direction: column; gap: 8px;
+    }
+    .nav-row { display: flex; gap: 10px; flex-wrap: wrap; justify-content: center; margin-top: 6px; }
+  </style>
+</head>
+<body>
+  <div class="snow"></div>
+  <button class="music-btn" id="musicBtn" type="button">تشغيل الموسيقى</button>
+  <audio id="bgMusic" loop preload="auto"></audio>
+
+  <!-- 1: شاشة الباسورد -->
+  <section id="sec-lock" class="active">
+    <div class="year-badge">2027</div>
+    <div class="heart-frame"><img id="lockImg" alt="صورة" /></div>
+    <div class="lock-box">
+      <input id="passInput" type="password" placeholder="اكتب الباسورد" autocomplete="off" />
+      <button class="btn" id="unlockBtn" type="button">دخول</button>
+      <div class="err" id="errMsg"></div>
+    </div>
+  </section>
+
+  <!-- 2: الرسالة -->
+  <section id="sec-letter">
+    <div class="paper">
+      <h2 id="letterTitle"></h2>
+      <p id="letterBody"></p>
+    </div>
+    <div class="nav-row">
+      <button class="btn" onclick="go('sec-tree')">next</button>
+    </div>
+  </section>
+
+  <!-- 3: الشجرة -->
+  <section id="sec-tree">
+    <h2>شجرة الذكريات</h2>
+    <div class="tree">
+      <div class="branch b1"><div class="orn" onclick="openPhoto(0)"><img class="pImg" /></div></div>
+      <div class="branch b2"><div class="orn" onclick="openPhoto(1)"><img class="pImg" /></div><div class="orn" onclick="openPhoto(2)"><img class="pImg" /></div></div>
+      <div class="branch b3"><div class="orn" onclick="openPhoto(0)"><img class="pImg" /></div><div class="orn" onclick="openPhoto(1)"><img class="pImg" /></div></div>
+    </div>
+    <button class="gift-box" onclick="go('sec-album')">افتح الهدية / الألبوم</button>
+    <div class="nav-row">
+      <button class="btn secondary" onclick="go('sec-letter')">رجوع</button>
+      <button class="btn" onclick="go('sec-counter')">next</button>
+    </div>
+  </section>
+
+  <!-- 4: الألبوم -->
+  <section id="sec-album">
+    <h2>ذكرياتنا</h2>
+    <div class="polaroids" id="polaroidGrid"></div>
+    <div class="nav-row">
+      <button class="btn secondary" onclick="go('sec-tree')">رجوع</button>
+      <button class="btn" onclick="go('sec-counter')">next</button>
+    </div>
+  </section>
+
+  <!-- 5: العدّاد والتواريخ -->
+  <section id="sec-counter">
+    <h2>بقالنا سوا</h2>
+    <div class="counter" id="counterGrid"></div>
+    <h3>تواريخ مش هننساها</h3>
+    <div class="cards" id="datesGrid"></div>
+    <div class="nav-row">
+      <button class="btn secondary" onclick="go('sec-album')">رجوع</button>
+      <button class="btn" onclick="go('sec-lock')">البداية</button>
+    </div>
+  </section>
+
+  <script>
+    // ====== عدّل بياناتك هنا فقط ======
+    const CONFIG = {
+      password: "2027",
+      musicFile: "music.mp3",
+      startDate: "2026-02-07T00:00:00", // تاريخ البداية للعدّاد
+      recipientName: "حبيبي",
+      letterTitle: "إلى ...",
+      letterBody: "كل سنة وإنت طيب وبخير يا رب. عملتلك المكان الصغير ده عشان يجمع أحلى صورنا وتواريخنا في 2027.",
+      photos: [
+        { src: "IMG-20260920-WA0052.jpg", caption: "ذكرى 1" },
+        { src: "IMG-20260808-WA0040.jpg", caption: "ذكرى 2" },
+        { src: "IMG-20260207-WA0057.jpg", caption: "ذكرى 3" }
+      ],
+      dates: [
+        { title: "أول ذكرى", date: "2026-02-07", story: "اليوم ده ليه مكانة خاصة جداً." },
+        { title: "ذكرى مميزة", date: "2026-08-08", story: "من أحلى الأيام اللي عدت." },
+        { title: "بداية 2027", date: "2027-01-01", story: "سنة جديدة مليانة خير." }
+      ]
+    };
+    // =================================
+
+    const audio = document.getElementById("bgMusic");
+    const musicBtn = document.getElementById("musicBtn");
+    audio.src = CONFIG.musicFile;
+
+    function toggleMusic() {
+      if (audio.paused) {
+        audio.play().then(() => { musicBtn.textContent = "كتم الموسيقى"; }).catch(() => {});
+      } else {
+        audio.pause();
+        musicBtn.textContent = "تشغيل الموسيقى";
+      }
+    }
+    musicBtn.addEventListener("click", toggleMusic);
+
+    function go(id) {
+      document.querySelectorAll("section").forEach(s => s.classList.remove("active"));
+      document.getElementById(id).classList.add("active");
+    }
+
+    document.getElementById("lockImg").src = CONFIG.photos[0]?.src || "";
+    document.getElementById("letterTitle").textContent = CONFIG.letterTitle.replace("...", CONFIG.recipientName);
+    document.getElementById("letterBody").textContent = CONFIG.letterBody;
+
+    document.querySelectorAll(".pImg").forEach((img, i) => {
+      img.src = CONFIG.photos[i % CONFIG.photos.length]?.src || "";
+    });
+
+    const polaroidGrid = document.getElementById("polaroidGrid");
+    CONFIG.photos.forEach(p => {
+      const div = document.createElement("div");
+      div.className = "polaroid";
+      div.innerHTML = `<img src="${p.src}" alt="${p.caption}"><p>${p.caption}</p>`;
+      polaroidGrid.appendChild(div);
+    });
+
+    const datesGrid = document.getElementById("datesGrid");
+    CONFIG.dates.forEach(d => {
+      const div = document.createElement("div");
+      div.className = "card";
+      div.innerHTML = `<strong>${d.title}</strong><small>${d.date}</small><p>${d.story}</p>`;
+      datesGrid.appendChild(div);
+    });
+
+    function openPhoto(i) {
+      go("sec-album");
+    }
+
+    document.getElementById("unlockBtn").addEventListener("click", () => {
+      const val = document.getElementById("passInput").value.trim();
+      if (val === CONFIG.password) {
+        document.getElementById("errMsg").textContent = "";
+        audio.play().then(() => { musicBtn.textContent = "كتم الموسيقى"; }).catch(() => {});
+        go("sec-letter");
+      } else {
+        document.getElementById("errMsg").textContent = "الباسورد غلط، جرّب تاني.";
+      }
+    });
+
+    function updateCounter() {
+      const start = new Date(CONFIG.startDate).getTime();
+      const diff = Math.max(0, Date.now() - start);
+      const days = Math.floor(diff / 86400000);
+      const hours = Math.floor((diff % 86400000) / 3600000);
+      const mins = Math.floor((diff % 3600000) / 60000);
+      const secs = Math.floor((diff % 60000) / 1000);
+      document.getElementById("counterGrid").innerHTML = `
+        <div class="unit"><strong>${days}</strong><span>يوم</span></div>
+        <div class="unit"><strong>${hours}</strong><span>ساعة</span></div>
+        <div class="unit"><strong>${mins}</strong><span>دقيقة</span></div>
+        <div class="unit"><strong>${secs}</strong><span>ثانية</span></div>
+      `;
+    }
+    updateCounter();
+    setInterval(updateCounter, 1000);
+  </script>
+</body>
+</html>
